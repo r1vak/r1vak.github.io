@@ -33,38 +33,30 @@ const badge = document.querySelector("#badge");
 
 function renderUnlocked() {
   downloads.innerHTML = `
-    <h3 id="download-title" tabindex="-1">Your kit is unlocked.</h3>
-    <p class="dl-sub">Drop the skill into Claude, Gemini, Cursor, or Codex — or run the 1-command CLI install below.</p>
-    <div class="dl-actions">
-      <a class="dl-btn primary" href="assets/motion-harness-kit.zip" download>
-        <strong>Download Full Kit (.zip)</strong>
-        <span class="mono">Skill + 3 demos + .blend rig · 326 KB</span>
-      </a>
-      <a class="dl-btn secondary" href="assets/motion-harness.skill" download>
-        <strong>Download Agent Skill (.skill)</strong>
-        <span class="mono">Standalone skill bundle · 24 KB</span>
-      </a>
+    <h3 id="download-title" tabindex="-1">Your kit is ready.</h3>
+    <p>Download the full bundle or install the skill in one command.</p>
+    <a class="download" href="assets/motion-harness-kit.zip" download>Download Full Kit (.zip)</a>
+    <div class="cli-row">
+      <code>$ ${CLI_CMD}</code>
+      <button type="button" class="cli-copy" id="copy-cli">Copy</button>
     </div>
-    <div class="cli-unlock">
-      <div class="cli-code mono"><span class="prompt">$</span>npx skills add <span class="pkg">${REPO_SLUG}</span></div>
-      <button type="button" class="copy-btn" id="copy-cli">Copy</button>
+    <div class="links-row">
+      <a href="assets/motion-harness.skill" download>Download .skill only</a>
+      <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub repo</a>
     </div>
-    <div class="repo-row mono">
-      <span>MIT License · Zero paid plugins</span>
-      <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">Open GitHub repo ↗</a>
-    </div>
+    <p class="file-note">Motion Harness · 326 KB (.zip) · 24 KB (.skill)</p>
   `;
 
   const copyBtn = downloads.querySelector("#copy-cli");
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(CLI_CMD);
-      copyBtn.textContent = "Copied!";
+      copyBtn.textContent = "Copied";
       setTimeout(() => {
         copyBtn.textContent = "Copy";
-      }, 1800);
+      }, 1600);
     } catch {
-      copyBtn.textContent = "Select & copy";
+      copyBtn.textContent = "Select";
     }
   });
 }
@@ -80,16 +72,16 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!validPost(input.value)) {
     input.setAttribute("aria-invalid", "true");
-    message.className = "status-msg error";
-    message.textContent = "Paste a link to an @r1vak post or article (Share → Copy link), not a profile URL.";
+    message.className = "error";
+    message.textContent = "Paste a link to an @r1vak post or article, not a profile URL.";
     lockState();
     input.focus();
     return;
   }
 
   input.removeAttribute("aria-invalid");
-  message.className = "status-msg success";
-  message.textContent = "Link accepted. Your downloads and CLI command are unlocked below.";
+  message.className = "";
+  message.textContent = "Link accepted. Your download is unlocked below.";
   badge.textContent = "UNLOCKED";
   badge.classList.add("unlocked");
   renderUnlocked();
@@ -100,6 +92,6 @@ form.addEventListener("submit", (e) => {
 input.addEventListener("input", () => {
   if (!downloads.hidden) lockState();
   input.removeAttribute("aria-invalid");
-  message.className = "status-msg";
-  message.textContent = "Any link to an @r1vak post or article works.";
+  message.className = "";
+  message.textContent = "A link to any @r1vak post or article works.";
 });
