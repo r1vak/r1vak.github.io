@@ -2,8 +2,9 @@ const HANDLE = "r1vak";
 const REPO_SLUG = ["r1vak", "motion-harness"].join("/");
 const CLI_CMD = `npx skills add ${REPO_SLUG}`;
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
-// Add exact post IDs here to restrict unlock to specific posts (empty = any @r1vak post)
-const ALLOWED_POST_IDS = [];
+// Restrict unlock strictly to the Motion Harness launch post / article
+const ALLOWED_POST_IDS = ["2131058141223604457"];
+const ALLOWED_ARTICLE_IDS = ["2131003852879024128"];
 
 function validPost(value) {
   try {
@@ -21,12 +22,15 @@ function validPost(value) {
     if (u.protocol !== "https:" || !validHosts.includes(host) || u.username || u.password) {
       return false;
     }
-    const m = u.pathname.match(new RegExp(`^\\/${HANDLE}\\/(status|article)\\/([1-9]\\d*)\\/?$`, "i"));
-    if (!m) return false;
-    if (ALLOWED_POST_IDS.length > 0 && !ALLOWED_POST_IDS.includes(m[2])) {
-      return false;
+    const postMatch = u.pathname.match(new RegExp(`^\\/${HANDLE}\\/(status|article)\\/([1-9]\\d*)\\/?$`, "i"));
+    if (postMatch && ALLOWED_POST_IDS.includes(postMatch[2])) {
+      return true;
     }
-    return true;
+    const artMatch = u.pathname.match(/^\/i\/article\/([1-9]\d*)\/?$/i);
+    if (artMatch && ALLOWED_ARTICLE_IDS.includes(artMatch[1])) {
+      return true;
+    }
+    return false;
   } catch {
     return false;
   }
