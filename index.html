@@ -34,15 +34,22 @@
         </div>
 
         <div class="follow">
-          <h3>Stay close to the next drop.</h3>
-          <p>Follow Rivak for more motion skills &amp; 3D rigs.</p>
-          <a class="outline" href="https://x.com/intent/follow?screen_name=r1vak" target="_blank" rel="noopener noreferrer">Follow @r1vak</a>
-          <span class="optional">Optional</span>
+          <h3>Follow Rivak to get the kit.</h3>
+          <p>Follow on X, then return here and confirm.</p>
+          <div class="follow-row">
+            <a id="follow-link" class="outline" href="https://x.com/intent/follow?screen_name=r1vak" target="_blank" rel="noopener noreferrer">Follow @r1vak</a>
+            <span class="required">Required</span>
+          </div>
+          <label class="follow-confirm">
+            <input id="follow-confirm" type="checkbox" disabled />
+            <span>I have followed @r1vak</span>
+          </label>
+          <p id="follow-status" class="follow-status" role="status">Open the follow link first.</p>
         </div>
 
         <div class="unlock">
-          <h3>Copy a post link from X</h3>
-          <p>Open any <a href="https://x.com/r1vak" target="_blank" rel="noopener noreferrer">@r1vak</a> post, tap <strong>Share → Copy link</strong>, then return here.</p>
+          <h3>Copy the post link from X</h3>
+          <p>Open <a id="post-ref" href="https://x.com/r1vak" target="_blank" rel="noopener noreferrer">the @r1vak post</a>, tap <strong>Share → Copy link</strong>, then return here.</p>
           <form id="unlock-form" novalidate>
             <label for="post-link">Paste Rivak’s post link</label>
             <input
@@ -55,7 +62,7 @@
               required
             />
             <button type="submit">Unlock the kit</button>
-            <p id="message" role="status" aria-live="polite">A link to any @r1vak post or article works.</p>
+            <p id="message" role="status" aria-live="polite">Complete both steps above to unlock.</p>
           </form>
         </div>
 

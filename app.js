@@ -2,6 +2,8 @@ const HANDLE = "r1vak";
 const REPO_SLUG = ["r1vak", "motion-harness"].join("/");
 const CLI_CMD = `npx skills add ${REPO_SLUG}`;
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
+// Add exact post IDs here to restrict unlock to specific posts (empty = any @r1vak post)
+const ALLOWED_POST_IDS = [];
 
 function validPost(value) {
   try {
@@ -19,7 +21,12 @@ function validPost(value) {
     if (u.protocol !== "https:" || !validHosts.includes(host) || u.username || u.password) {
       return false;
     }
-    return new RegExp(`^\\/${HANDLE}\\/(status|article)\\/[1-9]\\d*\\/?$`, "i").test(u.pathname);
+    const m = u.pathname.match(new RegExp(`^\\/${HANDLE}\\/(status|article)\\/([1-9]\\d*)\\/?$`, "i"));
+    if (!m) return false;
+    if (ALLOWED_POST_IDS.length > 0 && !ALLOWED_POST_IDS.includes(m[2])) {
+      return false;
+    }
+    return true;
   } catch {
     return false;
   }
@@ -30,6 +37,36 @@ const input = document.querySelector("#post-link");
 const message = document.querySelector("#message");
 const downloads = document.querySelector("#downloads");
 const badge = document.querySelector("#badge");
+const followLink = document.querySelector("#follow-link");
+const followConfirm = document.querySelector("#follow-confirm");
+const followStatus = document.querySelector("#follow-status");
+
+let followOpened = false;
+
+function lockState() {
+  downloads.hidden = true;
+  downloads.innerHTML = "";
+  badge.textContent = "LOCKED";
+  badge.classList.remove("unlocked");
+}
+
+followLink.addEventListener("click", () => {
+  followOpened = true;
+  followConfirm.disabled = false;
+  followStatus.className = "follow-status";
+  followStatus.textContent = "After following on X, check the box above.";
+});
+
+followConfirm.addEventListener("change", () => {
+  lockState();
+  if (followConfirm.checked) {
+    followStatus.className = "follow-status ok";
+    followStatus.textContent = "Follow confirmed. Paste the post link below.";
+  } else {
+    followStatus.className = "follow-status";
+    followStatus.textContent = "Confirm you have followed before unlocking.";
+  }
+});
 
 function renderUnlocked() {
   downloads.innerHTML = `
@@ -61,19 +98,23 @@ function renderUnlocked() {
   });
 }
 
-function lockState() {
-  downloads.hidden = true;
-  downloads.innerHTML = "";
-  badge.textContent = "LOCKED";
-  badge.classList.remove("unlocked");
-}
-
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!followOpened || !followConfirm.checked) {
+    lockState();
+    message.className = "error";
+    message.textContent = "Follow @r1vak and check the confirmation box first.";
+    (followOpened ? followConfirm : followLink).focus();
+    return;
+  }
+
   if (!validPost(input.value)) {
     input.setAttribute("aria-invalid", "true");
     message.className = "error";
-    message.textContent = "Paste a link to an @r1vak post or article, not a profile URL.";
+    message.textContent =
+      ALLOWED_POST_IDS.length > 0
+        ? "Paste the exact link to the Motion Harness post (Share → Copy link)."
+        : "Paste a link to an @r1vak post or article, not a profile URL.";
     lockState();
     input.focus();
     return;
@@ -93,5 +134,5 @@ input.addEventListener("input", () => {
   if (!downloads.hidden) lockState();
   input.removeAttribute("aria-invalid");
   message.className = "";
-  message.textContent = "A link to any @r1vak post or article works.";
+  message.textContent = "Complete both steps above to unlock.";
 });

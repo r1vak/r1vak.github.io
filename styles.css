@@ -65,7 +65,7 @@ main {
   grid-template-columns: 1fr 1fr;
   gap: 72px;
   align-items: center;
-  padding: 64px 0 72px;
+  padding: 56px 0 64px;
 }
 
 .avatar {
@@ -173,12 +173,12 @@ p {
   line-height: 1.55;
 }
 
-.follow p,
+.follow > p:first-of-type,
 .unlock > p,
 #downloads > p {
   font-size: 14px;
   color: #b8b8b8;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
 .unlock > p a {
@@ -187,25 +187,76 @@ p {
   color: #e5e5e5;
 }
 
+.follow-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .outline {
   display: inline-flex;
+  align-items: center;
   border: 1px solid #ffffff48;
   border-radius: 8px;
   padding: 10px 15px;
   font-size: 14px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  font-weight: 500;
+  background: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
 }
 
 .outline:hover {
-  background: #ffffff12;
-  border-color: #ffffff80;
+  background-color: #ffffff14;
+  border-color: #ffffff85;
   text-decoration: none;
 }
 
-.optional {
-  margin-left: 12px;
+.outline:active {
+  transform: scale(0.985);
+}
+
+.required {
+  font-size: 12px;
+  color: #a3a3a3;
+  letter-spacing: 0.02em;
+}
+
+.follow-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 0;
+  font-size: 13.5px;
+  color: #d4d4d4;
+  cursor: pointer;
+  user-select: none;
+}
+
+.follow-confirm:has(input:disabled) {
+  color: #777;
+  cursor: not-allowed;
+}
+
+.follow-confirm input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #ffffff;
+  cursor: inherit;
+  flex-shrink: 0;
+}
+
+.follow-status {
   font-size: 12px;
   color: #888;
+  margin: 9px 0 0;
+}
+
+.follow-status.ok {
+  color: #d4d4d4;
 }
 
 label {
@@ -215,19 +266,20 @@ label {
   margin-bottom: 9px;
 }
 
-input {
+input[type="url"] {
   font: inherit;
   font-size: 14px;
   width: 100%;
   min-height: 46px;
-  border: 1px solid #555;
+  border: 1px solid #4a4a4a;
   border-radius: 8px;
   background: #0b0b0b;
   color: #fff;
   padding: 11px 13px;
+  transition: border-color 0.18s ease;
 }
 
-input:focus {
+input[type="url"]:focus {
   outline: none;
   border-color: #fff;
 }
@@ -242,18 +294,27 @@ button,
   padding: 14px;
   border: 0;
   border-radius: 8px;
-  background: linear-gradient(120deg, #fff, #c2c2c2);
-  color: #101010;
+  background-color: #ebebeb;
+  color: #0e0e0e;
   text-align: center;
   margin-top: 12px;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
 }
 
 button:hover,
 .download:hover {
-  background: #fff;
+  background-color: #ffffff;
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
   text-decoration: none;
+}
+
+button:active,
+.download:active {
+  background-color: #dcdcdc;
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 #message {
@@ -301,14 +362,21 @@ input[aria-invalid="true"] {
   padding: 6px 10px;
   font-size: 12px;
   border-radius: 6px;
-  background: #ffffff18;
+  background-color: #ffffff18;
   color: #fff;
   border: 1px solid #ffffff2a;
   flex-shrink: 0;
+  box-shadow: none;
 }
 
 .cli-copy:hover {
-  background: #ffffff2e;
+  background-color: #ffffff2e;
+  box-shadow: none;
+  transform: none;
+}
+
+.cli-copy:active {
+  background-color: #ffffff22;
 }
 
 .links-row {
